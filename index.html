@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aaha Ruchi</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- React 18 + Babel -->
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+
+<body class="bg-amber-50">
+
+<div id="root"></div>
+
+<script type="text/babel">
+
+function AahaRuchiLanding() {
+  const phone = "9620709646";
+  const whatsappLink = `https://wa.me/${phone}?text=Hi%20Aaha%20Ruchi%2C%20I%20want%20to%20order.`;
+
+  const menu = [
+    { name: "Mix Millet Dosa", price: "₹80" },
+    { name: "Mix Millet Idly", price: "₹60" },
+    { name: "Ragi Dosa", price: "₹75" },
+    { name: "Ragi Onion Dosa", price: "₹85" },
+    { name: "Roti", price: "₹20" },
+    { name: "Aloo Paratha", price: "₹70" },
+    { name: "Gobi Paratha", price: "₹75" },
+    { name: "Onion Paratha", price: "₹70" },
+    { name: "Methi Paratha", price: "₹75" },
+    { name: "ABC Juice", price: "₹90" }
+  ];
+
+  return (
+    <div className="min-h-screen text-gray-900">
+
+      <header className="max-w-4xl mx-auto p-6 flex items-center justify-between">
+        <div>
+          <h1 className="text-3xl font-extrabold">Aaha Ruchi</h1>
+          <p className="text-sm text-gray-600">The taste of traditional</p>
+        </div>
+
+        <a href={whatsappLink} target="_blank" 
+           className="bg-amber-500 text-white px-4 py-2 rounded-lg shadow">
+          Order Now
+        </a>
+      </header>
+
+      <main className="max-w-4xl mx-auto p-6">
+
+        <section className="bg-white rounded-2xl p-6 shadow">
+          <h2 className="text-2xl font-bold mb-3">Fresh. Nutritious. Traditional.</h2>
+          <p className="text-gray-700 mb-4">
+            Authentic millet-based dishes made fresh and delivered hot.
+          </p>
+        </section>
+
+        <section id="menu" className="mt-8 bg-white rounded-2xl p-6 shadow">
+          <h3 className="text-xl font-semibold mb-4">Our Menu</h3>
+
+          <div className="grid sm:grid-cols-2 gap-4">
+            {menu.map((item) => (
+              <div key={item.name} className="p-4 border rounded-lg">
+
+                <div className="flex justify-between items-center">
+                  <h4 className="font-semibold">{item.name}</h4>
+                  <span className="text-amber-600 font-semibold">{item.price}</span>
+                </div>
+
+                <a href={whatsappLink} target="_blank" 
+                   className="mt-2 inline-block bg-amber-500 text-white px-3 py-1 rounded">
+                  Order
+                </a>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="mt-8 bg-white rounded-2xl p-6 shadow">
+          <h4 className="font-semibold mb-2">Location</h4>
+          <p className="text-sm text-gray-700">
+            56/1, Kadaagrahara (V), Behind Milk Dairy, Dommasandra (P), Sarjapura,<br />
+            Bangalore – 562125.
+          </p>
+        </section>
+
+        <section className="mt-6 bg-white rounded-2xl p-6 shadow">
+          <h4 className="font-semibold mb-2">Contact</h4>
+          <p className="text-sm text-gray-700">Phone: {phone}</p>
+
+          <a href={whatsappLink} target="_blank" 
+             className="mt-3 inline-block bg-amber-500 text-white px-4 py-2 rounded-lg">
+            WhatsApp to Order
+          </a>
+        </section>
+
+      </main>
+
+      <footer className="mt-10 py-6 bg-amber-50 text-center text-sm text-gray-600">
+        © {new Date().getFullYear()} Aaha Ruchi · Healthy Traditional Taste
+      </footer>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<AahaRuchiLanding />);
+
+</script>
+
+</body>
+</html>
